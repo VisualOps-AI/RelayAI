@@ -157,7 +157,17 @@ uv run streamlit run dashboard/app.py
 docker compose up --build
 ```
 
-The request database is kept in the `relayai-data` volume.
+If you're already running RelayAI locally, stop it first because Docker uses the same ports. The
+first build can take a few minutes. Docker reports each image as about 1.4 GB.
+
+The request database is kept in the `relayai-data` volume. To stop the containers and keep that
+data, run:
+
+```powershell
+docker compose down
+```
+
+Adding `-v` **permanently deletes** the database.
 
 ### 3. Open it
 
@@ -373,8 +383,8 @@ who can inspect the running gateway container.
 
 ## Known limitations
 
-- **Not tested:** live OpenAI and Anthropic calls, and building and running the Docker images.
-  Only the Compose file's configuration has been checked.
+- **Not tested:** live OpenAI and Anthropic calls. Docker was tested only in mock mode, using
+  Docker Desktop on Windows, and CI doesn't build the images.
 - **No HTTPS:** use an HTTPS reverse proxy before allowing access from other computers. Behind a
   proxy or Docker's network, different callers may appear to share one IP address, and so share
   one failed sign-in limit.
