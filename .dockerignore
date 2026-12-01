@@ -1,0 +1,9 @@
+*
+!pyproject.toml
+!uv.lock
+!README.md
+!relayai/
+!dashboard/
+!.streamlit/
+.streamlit/secrets.toml
+**/__pycache__/

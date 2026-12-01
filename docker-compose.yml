@@ -1,0 +1,42 @@
+services:
+  gateway:
+    build: .
+    env_file: .env
+    environment:
+      # Listens on all container interfaces. The port is published to this computer only.
+      RELAY_HOST: 0.0.0.0
+      RELAY_PORT: "8000"
+      RELAY_ALLOWED_HOSTS: '["localhost","127.0.0.1","gateway"]'
+      RELAY_DATABASE_PATH: /data/relayai.db
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - relayai-data:/data
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3)"
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+
+  # Has no env_file on purpose: the dashboard must not receive any keys.
+  dashboard:
+    build: .
+    command: ["streamlit", "run", "dashboard/app.py", "--server.address=0.0.0.0"]
+    environment:
+      RELAY_GATEWAY_URL: http://gateway:8000
+    ports:
+      - "127.0.0.1:8501:8501"
+    depends_on:
+      gateway:
+        condition: service_healthy
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+
+volumes:
+  relayai-data:
