@@ -411,3 +411,7 @@ who can inspect the running gateway container.
 
 [LEARNING.md](LEARNING.md) explains the main ideas and includes hands-on exercises and interview
 questions.
+
+## License
+
+RelayAI is available under the [MIT License](LICENSE).
