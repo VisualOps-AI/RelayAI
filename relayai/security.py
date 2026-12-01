@@ -31,7 +31,7 @@ class RateLimiter:
         hits = self._hits.get(key, deque())
         if len(hits) >= self._limit:
             oldest = hits[0] if hits else now
-            return max(1, math.ceil(oldest + self._window - now))
+            return max(1, math.ceil(self._window - (now - oldest)))
         hits.append(now)
         self._hits[key] = hits
         return None

@@ -100,6 +100,13 @@ def test_rate_limiter_with_no_capacity_always_rejects() -> None:
     assert RateLimiter(0, 60).check("a") == 60
 
 
+def test_retry_after_is_not_rounded_up_by_floating_point_error() -> None:
+    """At this clock value, adding and then subtracting the time gives slightly over 60."""
+    now = 4.001
+    assert now + 60 - now > 60
+    assert RateLimiter(0, 60, clock=lambda: now).check("a") == 60
+
+
 @pytest.mark.parametrize(
     ("overrides", "message"),
     [

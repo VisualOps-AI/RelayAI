@@ -340,7 +340,7 @@ uv run ruff check --no-cache .
 uv run ruff format --no-cache --check .
 ```
 
-**Last local result:** 140 tests passed on December 1, 2026, using Windows and Python 3.12. Both
+**Last local result:** 141 tests passed on December 1, 2026, using Windows and Python 3.12. Both
 Ruff checks passed.
 
 | Test file | Tests | What it covers |
@@ -348,7 +348,7 @@ Ruff checks passed.
 | `test_api.py` | 31 | Validation, authentication, rate limits, error responses |
 | `test_routing.py` | 21 | Routing, allowlists, timeouts, retries, failover |
 | `test_providers.py` | 35 | Request formats, response normalization, upstream errors |
-| `test_security.py` | 27 | Redaction, rate limiter, rejection of unsafe settings |
+| `test_security.py` | 28 | Redaction, rate limiter, rejection of unsafe settings |
 | `test_monitoring.py` | 17 | Saved records, metrics, health checks, all eight scenarios |
 | `test_dashboard.py` | 9 | Sign-in, metrics, labels, chart settings, request testing, scenarios |
 
