@@ -323,11 +323,11 @@ uv run pytest
 ```
 
 ```powershell
-uv run ruff check .
+uv run ruff check --no-cache .
 ```
 
 ```powershell
-uv run ruff format --check .
+uv run ruff format --no-cache --check .
 ```
 
 **Last local result:** 140 tests passed on December 1, 2026, using Windows and Python 3.12. Both
@@ -345,7 +345,7 @@ Ruff checks passed.
 The tests don't call AI providers or need real keys. The dashboard tests don't run browser code, so
 check chart changes in a browser too.
 [GitHub Actions](.github/workflows/ci.yml) is set up to run these checks on pull requests and on
-pushes to `main`. The workflow hasn't run on GitHub yet.
+pushes to `main`. Ruff's cache can hide import-order errors, so the commands above turn it off.
 
 ## Security model
 
@@ -373,8 +373,8 @@ who can inspect the running gateway container.
 
 ## Known limitations
 
-- **Not tested:** live OpenAI and Anthropic calls, building and running the Docker images, and the
-  GitHub Actions workflow. Only the Compose file's configuration has been checked.
+- **Not tested:** live OpenAI and Anthropic calls, and building and running the Docker images.
+  Only the Compose file's configuration has been checked.
 - **No HTTPS:** use an HTTPS reverse proxy before allowing access from other computers. Behind a
   proxy or Docker's network, different callers may appear to share one IP address, and so share
   one failed sign-in limit.

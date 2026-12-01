@@ -4,6 +4,13 @@ from typing import Any
 
 import httpx
 import pytest
+
+from relayai.errors import ErrorCategory, ProviderError
+from relayai.main import create_app
+from relayai.providers.anthropic import AnthropicProvider
+from relayai.providers.http import HttpProvider, parse_retry_after
+from relayai.providers.openai import OpenAIProvider
+from relayai.schemas import ChatRequest
 from tests.conftest import (
     ADMIN_AUTH,
     ANTHROPIC_KEY,
@@ -14,13 +21,6 @@ from tests.conftest import (
     OPENAI_KEY,
     MakeSettings,
 )
-
-from relayai.errors import ErrorCategory, ProviderError
-from relayai.main import create_app
-from relayai.providers.anthropic import AnthropicProvider
-from relayai.providers.http import HttpProvider, parse_retry_after
-from relayai.providers.openai import OpenAIProvider
-from relayai.schemas import ChatRequest
 
 pytestmark = pytest.mark.anyio
 

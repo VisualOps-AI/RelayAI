@@ -5,12 +5,12 @@ from typing import Any
 
 import httpx
 import pytest
-from tests.conftest import ADMIN_AUTH, CHAT_BODY, CHAT_URL, GATEWAY_AUTH, MakeClient
 
 from relayai.errors import ErrorCategory, ProviderError
 from relayai.providers.mock import MockProvider
 from relayai.scenarios import SCENARIO_HEADER, SCENARIOS
 from relayai.store import RequestEvent, RequestStore
+from tests.conftest import ADMIN_AUTH, CHAT_BODY, CHAT_URL, GATEWAY_AUTH, MakeClient
 
 
 def event(request_id: str, **fields: Any) -> RequestEvent:

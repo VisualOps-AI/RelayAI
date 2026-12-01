@@ -5,10 +5,10 @@ from typing import Any
 
 import pytest
 from pydantic import ValidationError
-from tests.conftest import ADMIN_KEY, GATEWAY_KEY, OPENAI_KEY, MakeClient, MakeSettings
 
 from relayai.logs import JsonFormatter, redact
 from relayai.security import RateLimiter
+from tests.conftest import ADMIN_KEY, GATEWAY_KEY, OPENAI_KEY, MakeClient, MakeSettings
 
 REAL_OPENAI = {
     "demo_mode": False,
